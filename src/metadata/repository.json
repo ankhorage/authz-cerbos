@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage Cerbos Authorization",
+  "summary": "Provides Cerbos decision transport and trusted external API broker authorization.",
+  "purpose": "Authorize trusted external API operations through host-selected Cerbos PDP transport without owning Cerbos provisioning or infrastructure lifecycle.",
+  "domain": "authorization",
+  "responsibilities": [
+    "Create a server-only Cerbos HTTP decision transport from host-owned configuration.",
+    "Create a fail-closed authorizer for trusted external API broker operations."
+  ],
+  "boundaries": [
+    "Does not provision or configure Cerbos infrastructure.",
+    "Does not accept client-selected authorization targets or PDP credentials.",
+    "Does not own policy authoring or infrastructure lifecycle."
+  ],
+  "audience": ["Server hosts composing Cerbos authorization for trusted external API brokers."],
+  "useCases": [
+    "Send a normalized Cerbos resource-check decision request through a host-selected transport.",
+    "Authorize a verified caller to execute a trusted external API operation."
+  ],
+  "architecture": {
+    "role": "A provider authorization adapter with host-injected Cerbos transport.",
+    "invariants": [
+      "PDP configuration and caller verification remain host-owned.",
+      "Missing, malformed, and failed decisions deny authorization.",
+      "Cerbos provisioning and lifecycle remain in @ankhorage/infra-cerbos."
+    ]
+  },
+  "constraints": {
+    "limitations": ["Generated clients never receive Cerbos URLs or PDP responses."]
+  }
+}
