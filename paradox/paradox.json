@@ -1,0 +1,1377 @@
+{
+  "packageName": "@ankhorage/authz-cerbos",
+  "packageId": "@ankhorage/authz-cerbos",
+  "description": "Cerbos authorization adapter for trusted external API brokers.",
+  "collaborators": null,
+  "donation": null,
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "docs",
+      "value": "paradox",
+      "color": "0f766e"
+    }
+  ],
+  "usage": null,
+  "readmeUsageDescription": null,
+  "readmeUsage": [],
+  "readmeCli": null,
+  "readmeConfig": null,
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cerbosAuthorization.ts"
+      ],
+      "exports": [
+        "createCerbosHttpDecisionTransport"
+      ]
+    },
+    {
+      "path": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cerbosAuthorization.ts"
+      ],
+      "exports": [
+        "createTrustedExternalBrokerCerbosAuthorizer"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "CerbosDecisionRequest",
+        "CerbosDecisionResponse",
+        "CerbosDecisionResult",
+        "CerbosDecisionTransport",
+        "CerbosHttpFetch",
+        "CerbosPrincipal",
+        "CerbosResource",
+        "CerbosVerifiedCaller",
+        "createCerbosHttpDecisionTransport",
+        "CreateCerbosHttpDecisionTransportOptions",
+        "createTrustedExternalBrokerCerbosAuthorizer",
+        "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "ResolveVerifiedCerbosCaller",
+        "TrustedExternalBrokerAuthorizationInput",
+        "TrustedExternalBrokerCerbosAuthorizer",
+        "TrustedExternalBrokerOperation",
+        "TrustedExternalBrokerScope"
+      ]
+    },
+    {
+      "path": "src/types/cerbosAuthorization.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CerbosDecisionRequest",
+        "CerbosDecisionResponse",
+        "CerbosDecisionResult",
+        "CerbosDecisionTransport",
+        "CerbosHttpFetch",
+        "CerbosPrincipal",
+        "CerbosResource",
+        "CerbosVerifiedCaller",
+        "CreateCerbosHttpDecisionTransportOptions",
+        "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "ResolveVerifiedCerbosCaller",
+        "TrustedExternalBrokerAuthorizationInput",
+        "TrustedExternalBrokerCerbosAuthorizer",
+        "TrustedExternalBrokerOperation",
+        "TrustedExternalBrokerScope"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "CerbosDecisionRequest",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 46,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CerbosPrincipal",
+        "CerbosResource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "actions",
+          "kind": "property",
+          "type": "readonly [\"execute\"]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "principal",
+          "kind": "property",
+          "type": "CerbosPrincipal",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resource",
+          "kind": "property",
+          "type": "CerbosResource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosDecisionResponse",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 59,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CerbosDecisionResult"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "results",
+          "kind": "property",
+          "type": "readonly CerbosDecisionResult[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosDecisionResult",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 53,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "action",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "effect",
+          "kind": "property",
+          "type": "\"allow\" | \"deny\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosDecisionTransport",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "unknown",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 67,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosHttpFetch",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "unknown",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 80,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosPrincipal",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attr",
+          "kind": "property",
+          "type": "Readonly<Record<string, unknown>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosResource",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 39,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attr",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"trusted_external_api_operation\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "CerbosVerifiedCaller",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attributes",
+          "kind": "property",
+          "type": "Readonly<Record<string, unknown>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "createCerbosHttpDecisionTransport",
+      "description": "Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.\n\nInvalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output\nreturn an empty decision set so the consuming authorizer denies the request. Generated clients\nnever receive the Cerbos URL or any PDP response.\n\n@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.",
+      "isReadme": false,
+      "examples": [],
+      "kind": "function",
+      "modulePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CerbosDecisionTransport",
+        "CreateCerbosHttpDecisionTransportOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: CreateCerbosHttpDecisionTransportOptions) => CerbosDecisionTransport",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "CreateCerbosHttpDecisionTransportOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "CerbosDecisionTransport",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateCerbosHttpDecisionTransportOptions",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 72,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CerbosHttpFetch"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cerbosUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fetchAsync",
+          "kind": "property",
+          "type": "CerbosHttpFetch | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "createTrustedExternalBrokerCerbosAuthorizer",
+      "description": "Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.\n\nThe host verifies the caller and chooses the PDP transport. Each decision maps the verified\nprincipal to Cerbos `principal`, maps `operationId` to the resource ID, carries app, project,\nenvironment, API, endpoint, and operation identities in resource attributes, and requests the\nfixed `execute` action. Missing scope, caller, transport failure, and malformed PDP responses\nalways deny without exposing policy diagnostics.\n\n@security This factory never receives client-selected targets, credentials, or PDP configuration.",
+      "isReadme": false,
+      "examples": [],
+      "kind": "function",
+      "modulePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "TrustedExternalBrokerCerbosAuthorizer"
+      ],
+      "signatures": [
+        {
+          "label": "(options: CreateTrustedExternalBrokerCerbosAuthorizerOptions) => TrustedExternalBrokerCerbosAuthorizer",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "TrustedExternalBrokerCerbosAuthorizer",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 83,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CerbosDecisionTransport",
+        "ResolveVerifiedCerbosCaller"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "decideAsync",
+          "kind": "property",
+          "type": "CerbosDecisionTransport",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resolveVerifiedCaller",
+          "kind": "property",
+          "type": "ResolveVerifiedCerbosCaller",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ResolveVerifiedCerbosCaller",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "unknown",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 64,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedExternalBrokerAuthorizationInput",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrustedExternalBrokerOperation",
+        "TrustedExternalBrokerScope"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "context",
+          "kind": "property",
+          "type": "{ readonly caller: unknown; readonly scope: TrustedExternalBrokerScope; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "request",
+          "kind": "property",
+          "type": "TrustedExternalBrokerOperation",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedExternalBrokerCerbosAuthorizer",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 89,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrustedExternalBrokerAuthorizationInput"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authorizeAsync",
+          "kind": "method",
+          "type": "(input: TrustedExternalBrokerAuthorizationInput) => Promise<boolean>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedExternalBrokerOperation",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "apiId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "endpointId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedExternalBrokerScope",
+      "description": null,
+      "isReadme": false,
+      "examples": [],
+      "kind": "type",
+      "modulePath": "src/types/cerbosAuthorization.ts",
+      "sourceLocation": {
+        "filePath": "src/types/cerbosAuthorization.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "appId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "environment",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "createCerbosHttpDecisionTransport",
+      "description": "Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.\n\nInvalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output\nreturn an empty decision set so the consuming authorizer denies the request. Generated clients\nnever receive the Cerbos URL or any PDP response.\n\n@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.",
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "createResourceCheckUrl",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRequestInit",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeCerbosResponse",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "readExecuteEffect",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSingleItemArray",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAllowedAuthorizer",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpectedCerbosRequest",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthorizer",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInput",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTrustedExternalBrokerCerbosAuthorizer",
+      "description": "Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.\n\nThe host verifies the caller and chooses the PDP transport. Each decision maps the verified\nprincipal to Cerbos `principal`, maps `operationId` to the resource ID, carries app, project,\nenvironment, API, endpoint, and operation identities in resource attributes, and requests the\nfixed `execute` action. Missing scope, caller, transport failure, and malformed PDP responses\nalways deny without exposing policy diagnostics.\n\n@security This factory never receives client-selected targets, credentials, or PDP configuration.",
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "authorizeTrustedExternalBrokerOperationAsync",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCerbosDecisionRequest",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCompleteScope",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCompleteOperation",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVerifiedCaller",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAllowDecision",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSingleCerbosResult",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasCerbosDecisionResults",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasCerbosDecisionResult",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPlainSerializableRecord",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": null,
+      "sourceLocation": {
+        "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "line": 152,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createCerbosHttpDecisionTransport",
+      "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+      "symbolName": "createCerbosHttpDecisionTransport",
+      "description": "Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.\n\nInvalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output\nreturn an empty decision set so the consuming authorizer denies the request. Generated clients\nnever receive the Cerbos URL or any PDP response.\n\n@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createTrustedExternalBrokerCerbosAuthorizer",
+      "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+      "symbolName": "createTrustedExternalBrokerCerbosAuthorizer",
+      "description": "Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.\n\nThe host verifies the caller and chooses the PDP transport. Each decision maps the verified\nprincipal to Cerbos `principal`, maps `operationId` to the resource ID, carries app, project,\nenvironment, API, endpoint, and operation identities in resource attributes, and requests the\nfixed `execute` action. Missing scope, caller, transport failure, and malformed PDP responses\nalways deny without exposing policy diagnostics.\n\n@security This factory never receives client-selected targets, credentials, or PDP configuration.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/cerbosAuthorization.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toPath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromPath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "toPath": "src/types/cerbosAuthorization.ts",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromPath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toPath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromPath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
+        "toPath": "src/types/cerbosAuthorization.ts",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "createCerbosHttpDecisionTransport",
+        "callExpression": "createCerbosHttpDecisionTransport",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "decideAsync",
+        "callExpression": "decideAsync",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "malformed",
+        "callExpression": "malformed",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts",
+        "toSymbol": "deny",
+        "callExpression": "deny",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"
+      },
+      {
+        "fromSymbol": "createCerbosHttpDecisionTransport",
+        "toSymbol": "createResourceCheckUrl",
+        "callExpression": "createResourceCheckUrl",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "toSymbol": "fetchAsync",
+        "callExpression": "fetchAsync",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "toSymbol": "createRequestInit",
+        "callExpression": "createRequestInit",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
+        "toSymbol": "normalizeCerbosResponse",
+        "callExpression": "normalizeCerbosResponse",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "normalizeCerbosResponse",
+        "toSymbol": "readExecuteEffect",
+        "callExpression": "readExecuteEffect",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "readExecuteEffect",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "readExecuteEffect",
+        "toSymbol": "isSingleItemArray",
+        "callExpression": "isSingleItemArray",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "createAllowedAuthorizer",
+        "callExpression": "createAllowedAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "authorizer.authorizeAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "createInput",
+        "callExpression": "createInput",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "createExpectedCerbosRequest",
+        "callExpression": "createExpectedCerbosRequest",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "createAuthorizer",
+        "callExpression": "createAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "deny.authorizeAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "unavailable.authorizeAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "malformed.authorizeAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "createTrustedExternalBrokerCerbosAuthorizer",
+        "callExpression": "createTrustedExternalBrokerCerbosAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "createAuthorizer(() => ({\n        results: [{ action: 'execute', effect: 'allow' }],\n      })).authorizeAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "createAllowedAuthorizer",
+        "toSymbol": "createTrustedExternalBrokerCerbosAuthorizer",
+        "callExpression": "createTrustedExternalBrokerCerbosAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "createAuthorizer",
+        "toSymbol": "createTrustedExternalBrokerCerbosAuthorizer",
+        "callExpression": "createTrustedExternalBrokerCerbosAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"
+      },
+      {
+        "fromSymbol": "authorizeAsync",
+        "toSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "callExpression": "authorizeTrustedExternalBrokerOperationAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "resolveVerifiedCaller",
+        "callExpression": "options.resolveVerifiedCaller",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "isCompleteScope",
+        "callExpression": "isCompleteScope",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "isCompleteOperation",
+        "callExpression": "isCompleteOperation",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "isVerifiedCaller",
+        "callExpression": "isVerifiedCaller",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "decideAsync",
+        "callExpression": "options.decideAsync",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "createCerbosDecisionRequest",
+        "callExpression": "createCerbosDecisionRequest",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "authorizeTrustedExternalBrokerOperationAsync",
+        "toSymbol": "isAllowDecision",
+        "callExpression": "isAllowDecision",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "isVerifiedCaller",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "isAllowDecision",
+        "toSymbol": "readSingleCerbosResult",
+        "callExpression": "readSingleCerbosResult",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "readSingleCerbosResult",
+        "toSymbol": "hasCerbosDecisionResults",
+        "callExpression": "hasCerbosDecisionResults",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "readSingleCerbosResult",
+        "toSymbol": "hasCerbosDecisionResult",
+        "callExpression": "hasCerbosDecisionResult",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "hasCerbosDecisionResults",
+        "toSymbol": "isPlainSerializableRecord",
+        "callExpression": "isPlainSerializableRecord",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "hasCerbosDecisionResult",
+        "toSymbol": "isPlainSerializableRecord",
+        "callExpression": "isPlainSerializableRecord",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "isPlainSerializableRecord",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createCerbosHttpDecisionTransport",
+        "toType": "CerbosDecisionTransport",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "createCerbosHttpDecisionTransport",
+        "toType": "CreateCerbosHttpDecisionTransportOptions",
+        "sourcePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"
+      },
+      {
+        "fromSymbol": "createTrustedExternalBrokerCerbosAuthorizer",
+        "toType": "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "createTrustedExternalBrokerCerbosAuthorizer",
+        "toType": "TrustedExternalBrokerCerbosAuthorizer",
+        "sourcePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"
+      },
+      {
+        "fromSymbol": "CerbosDecisionRequest",
+        "toType": "CerbosPrincipal",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CerbosDecisionRequest",
+        "toType": "CerbosResource",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CerbosDecisionResponse",
+        "toType": "CerbosDecisionResult",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CerbosPrincipal",
+        "toType": "Readonly",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CerbosResource",
+        "toType": "Readonly",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CerbosVerifiedCaller",
+        "toType": "Readonly",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CreateCerbosHttpDecisionTransportOptions",
+        "toType": "CerbosHttpFetch",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "toType": "CerbosDecisionTransport",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedExternalBrokerCerbosAuthorizerOptions",
+        "toType": "ResolveVerifiedCerbosCaller",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "TrustedExternalBrokerAuthorizationInput",
+        "toType": "TrustedExternalBrokerOperation",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "TrustedExternalBrokerAuthorizationInput",
+        "toType": "TrustedExternalBrokerScope",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      },
+      {
+        "fromSymbol": "TrustedExternalBrokerCerbosAuthorizer",
+        "toType": "TrustedExternalBrokerAuthorizationInput",
+        "sourcePath": "src/types/cerbosAuthorization.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

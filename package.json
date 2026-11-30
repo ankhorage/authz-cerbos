@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/authz-cerbos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cerbos authorization adapter for trusted external API brokers.",
   "type": "module",
   "main": "./dist/index.js",

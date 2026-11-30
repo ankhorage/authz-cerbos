@@ -1,0 +1,54 @@
+graph LR
+  module_src_features_authorization_composition_createCerbosHttpDecisionTransport_test_ts["src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"]
+  module_src_features_authorization_composition_createCerbosHttpDecisionTransport_ts["src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"]
+  module_src_features_authorization_composition_createTrustedExternalBrokerCerbosAuthorizer_test_ts["src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"]
+  module_src_features_authorization_composition_createTrustedExternalBrokerCerbosAuthorizer_ts["src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_types_cerbosAuthorization_ts["src/types/cerbosAuthorization.ts"]
+  export_CerbosDecisionRequest["CerbosDecisionRequest"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionRequest
+  export_CerbosDecisionRequest -.-> export_CerbosPrincipal
+  export_CerbosDecisionRequest -.-> export_CerbosResource
+  export_CerbosDecisionResponse["CerbosDecisionResponse"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionResponse
+  export_CerbosDecisionResponse -.-> export_CerbosDecisionResult
+  export_CerbosDecisionResult["CerbosDecisionResult"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionResult
+  export_CerbosDecisionTransport["CerbosDecisionTransport"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionTransport
+  export_CerbosHttpFetch["CerbosHttpFetch"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosHttpFetch
+  export_CerbosPrincipal["CerbosPrincipal"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosPrincipal
+  export_CerbosResource["CerbosResource"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosResource
+  export_CerbosVerifiedCaller["CerbosVerifiedCaller"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosVerifiedCaller
+  export_createCerbosHttpDecisionTransport["createCerbosHttpDecisionTransport"]
+  module_src_features_authorization_composition_createCerbosHttpDecisionTransport_ts --> export_createCerbosHttpDecisionTransport
+  export_createCerbosHttpDecisionTransport -.-> export_CerbosDecisionTransport
+  export_createCerbosHttpDecisionTransport -.-> export_CreateCerbosHttpDecisionTransportOptions
+  export_CreateCerbosHttpDecisionTransportOptions["CreateCerbosHttpDecisionTransportOptions"]
+  module_src_types_cerbosAuthorization_ts --> export_CreateCerbosHttpDecisionTransportOptions
+  export_CreateCerbosHttpDecisionTransportOptions -.-> export_CerbosHttpFetch
+  export_createTrustedExternalBrokerCerbosAuthorizer["createTrustedExternalBrokerCerbosAuthorizer"]
+  module_src_features_authorization_composition_createTrustedExternalBrokerCerbosAuthorizer_ts --> export_createTrustedExternalBrokerCerbosAuthorizer
+  export_createTrustedExternalBrokerCerbosAuthorizer -.-> export_CreateTrustedExternalBrokerCerbosAuthorizerOptions
+  export_createTrustedExternalBrokerCerbosAuthorizer -.-> export_TrustedExternalBrokerCerbosAuthorizer
+  export_CreateTrustedExternalBrokerCerbosAuthorizerOptions["CreateTrustedExternalBrokerCerbosAuthorizerOptions"]
+  module_src_types_cerbosAuthorization_ts --> export_CreateTrustedExternalBrokerCerbosAuthorizerOptions
+  export_CreateTrustedExternalBrokerCerbosAuthorizerOptions -.-> export_CerbosDecisionTransport
+  export_CreateTrustedExternalBrokerCerbosAuthorizerOptions -.-> export_ResolveVerifiedCerbosCaller
+  export_ResolveVerifiedCerbosCaller["ResolveVerifiedCerbosCaller"]
+  module_src_types_cerbosAuthorization_ts --> export_ResolveVerifiedCerbosCaller
+  export_TrustedExternalBrokerAuthorizationInput["TrustedExternalBrokerAuthorizationInput"]
+  module_src_types_cerbosAuthorization_ts --> export_TrustedExternalBrokerAuthorizationInput
+  export_TrustedExternalBrokerAuthorizationInput -.-> export_TrustedExternalBrokerOperation
+  export_TrustedExternalBrokerAuthorizationInput -.-> export_TrustedExternalBrokerScope
+  export_TrustedExternalBrokerCerbosAuthorizer["TrustedExternalBrokerCerbosAuthorizer"]
+  module_src_types_cerbosAuthorization_ts --> export_TrustedExternalBrokerCerbosAuthorizer
+  export_TrustedExternalBrokerCerbosAuthorizer -.-> export_TrustedExternalBrokerAuthorizationInput
+  export_TrustedExternalBrokerOperation["TrustedExternalBrokerOperation"]
+  module_src_types_cerbosAuthorization_ts --> export_TrustedExternalBrokerOperation
+  export_TrustedExternalBrokerScope["TrustedExternalBrokerScope"]
+  module_src_types_cerbosAuthorization_ts --> export_TrustedExternalBrokerScope

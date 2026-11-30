@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createCerbosHttpDecisionTransport as createCerbosHttpDecisionTransport
+  participant participant_createResourceCheckUrl as createResourceCheckUrl
+  participant_createCerbosHttpDecisionTransport->>participant_createResourceCheckUrl: createResourceCheckUrl()
+  participant_createResourceCheckUrl-->>participant_createCerbosHttpDecisionTransport: return
