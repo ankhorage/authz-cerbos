@@ -1,3 +1,9 @@
+import type {
+  AuthorizationAttributes,
+  AuthorizationDecision,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
+
 /** Describe the verified principal a trusted host may map into a Cerbos request. */
 export interface CerbosVerifiedCaller {
   readonly id: string;
@@ -49,10 +55,40 @@ export interface CerbosDecisionRequest {
   readonly actions: readonly ['execute'];
 }
 
+/** Describe the Cerbos resource of a generic authorization decision with opaque identity. */
+export interface CerbosAuthorizationResource {
+  readonly kind: string;
+  readonly id: string;
+  readonly attr: AuthorizationAttributes;
+}
+
+/** Describe the portable Cerbos request of a generic authorization decision. */
+export interface CerbosAuthorizationDecisionRequest {
+  readonly principal: {
+    readonly id: string;
+    readonly roles: readonly string[];
+    readonly attr: AuthorizationAttributes;
+  };
+  readonly resource: CerbosAuthorizationResource;
+  /** Exactly one requested authorization action. */
+  readonly actions: readonly [string];
+}
+
+/** Describe the resource identity a PDP reports for one decision result. */
+export interface CerbosDecisionResultResource {
+  readonly kind: string;
+  readonly id: string;
+}
+
 /** Describe one normalized Cerbos PDP decision result. */
 export interface CerbosDecisionResult {
   readonly action: string;
   readonly effect: 'allow' | 'deny';
+  /**
+   * Resource identity the PDP evaluated. An allow is only accepted when it matches the requested
+   * resource; a missing or mismatched identity denies.
+   */
+  readonly resource?: CerbosDecisionResultResource;
 }
 
 /** Describe the normalized response returned by a host-owned Cerbos PDP transport. */
@@ -66,6 +102,11 @@ export type ResolveVerifiedCerbosCaller = (caller: unknown) => CerbosVerifiedCal
 /** Invoke a host-configured Cerbos PDP without exposing its configuration to generated code. */
 export type CerbosDecisionTransport = (
   request: CerbosDecisionRequest,
+) => CerbosDecisionResponse | Promise<CerbosDecisionResponse>;
+
+/** Invoke a host-configured Cerbos PDP for a generic authorization decision. */
+export type CerbosAuthorizationDecisionTransport = (
+  request: CerbosAuthorizationDecisionRequest,
 ) => CerbosDecisionResponse | Promise<CerbosDecisionResponse>;
 
 /** Configure the server-only HTTP boundary used to reach a Cerbos PDP. */
@@ -88,4 +129,14 @@ export interface CreateTrustedExternalBrokerCerbosAuthorizerOptions {
 /** Describe the fail-closed authorization port directly assignable to the API broker. */
 export interface TrustedExternalBrokerCerbosAuthorizer {
   authorizeAsync(input: TrustedExternalBrokerAuthorizationInput): Promise<boolean>;
+}
+
+/** Configure the generic server-only Cerbos authorization decision operation. */
+export interface CreateCerbosAuthorizationDeciderOptions {
+  readonly decideAsync: CerbosAuthorizationDecisionTransport;
+}
+
+/** Describe the fail-closed generic authorization decision operation backed by Cerbos. */
+export interface CerbosAuthorizationDecider {
+  decideAsync(request: AuthorizationDecisionRequest): Promise<AuthorizationDecision>;
 }
