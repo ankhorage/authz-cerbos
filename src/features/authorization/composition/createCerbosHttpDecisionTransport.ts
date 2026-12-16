@@ -27,7 +27,7 @@ export function createCerbosHttpDecisionTransport(
     try {
       const response = await fetchAsync(endpoint, createRequestInit(request));
       if (!response.ok) return { results: [] };
-      return normalizeCerbosResponse(await response.json(), request.actions[0]);
+      return normalizeCerbosResponse(await response.json(), request);
     } catch {
       return { results: [] };
     }
@@ -59,13 +59,38 @@ function createRequestInit(
   };
 }
 
-/** Convert a Cerbos HTTP resource-check response into the package's narrow decision port. */
-function normalizeCerbosResponse(value: unknown, action: string): CerbosDecisionResponse {
+/**
+ * Convert a Cerbos HTTP resource-check response into the package's narrow decision port.
+ *
+ * An allow is surfaced only when the PDP-reported resource kind and ID equal the requested
+ * resource; an allow with a missing or mismatched identity yields an empty (deny-safe) result.
+ */
+function normalizeCerbosResponse(
+  value: unknown,
+  request: CerbosDecisionRequest | CerbosAuthorizationDecisionRequest,
+): CerbosDecisionResponse {
+  const [action] = request.actions;
   const result = readSingleResult(value);
   const effect = result === undefined ? undefined : readActionEffect(result, action);
   if (result === undefined || effect === undefined) return { results: [] };
   const resource = readResourceIdentity(result.resource);
-  return { results: [resource === undefined ? { action, effect } : { action, effect, resource }] };
+  if (effect === 'deny') {
+    return {
+      results: [resource === undefined ? { action, effect } : { action, effect, resource }],
+    };
+  }
+  if (resource === undefined || !isRequestedResource(resource, request.resource)) {
+    return { results: [] };
+  }
+  return { results: [{ action, effect, resource }] };
+}
+
+/** Compare the PDP-reported resource identity with the requested resource exactly. */
+function isRequestedResource(
+  reported: CerbosDecisionResultResource,
+  requested: { readonly kind: string; readonly id: string },
+): boolean {
+  return reported.kind === requested.kind && reported.id === requested.id;
 }
 
 /** Read the sole resource result of a Cerbos resource-check response. */
@@ -85,7 +110,7 @@ function readActionEffect(
   return effect === 'EFFECT_ALLOW' ? 'allow' : effect === 'EFFECT_DENY' ? 'deny' : undefined;
 }
 
-/** Surface the evaluated resource kind and ID only when both are strings; the decider verifies them. */
+/** Surface the evaluated resource kind and ID only when both are strings. */
 function readResourceIdentity(value: unknown): CerbosDecisionResultResource | undefined {
   if (!isRecord(value)) return undefined;
   const { kind, id } = value;
