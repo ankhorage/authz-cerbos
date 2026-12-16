@@ -24,7 +24,7 @@ export function createCerbosHttpDecisionTransport(
     try {
       const response = await fetchAsync(endpoint, createRequestInit(request));
       if (!response.ok) return { results: [] };
-      return normalizeCerbosResponse(await response.json());
+      return normalizeCerbosResponse(await response.json(), request.actions[0]);
     } catch {
       return { results: [] };
     }
@@ -42,7 +42,7 @@ function createResourceCheckUrl(cerbosUrl: string): string | undefined {
   }
 }
 
-/** Serialize exactly one fixed-action request using Cerbos's resource-check schema. */
+/** Serialize exactly one requested-action request using Cerbos's resource-check schema. */
 function createRequestInit(request: CerbosDecisionRequest): RequestInit {
   return {
     body: JSON.stringify({
@@ -55,19 +55,19 @@ function createRequestInit(request: CerbosDecisionRequest): RequestInit {
 }
 
 /** Convert a Cerbos HTTP resource-check response into the package's narrow decision port. */
-function normalizeCerbosResponse(value: unknown): CerbosDecisionResponse {
-  const effect = readExecuteEffect(value);
-  return effect === undefined ? { results: [] } : { results: [{ action: 'execute', effect }] };
+function normalizeCerbosResponse(value: unknown, action: string): CerbosDecisionResponse {
+  const effect = readActionEffect(value, action);
+  return effect === undefined ? { results: [] } : { results: [{ action, effect }] };
 }
 
-/** Read only the fixed execute effect from the first resource result. */
-function readExecuteEffect(value: unknown): 'allow' | 'deny' | undefined {
+/** Read only the requested action's effect from the first resource result. */
+function readActionEffect(value: unknown, action: string): 'allow' | 'deny' | undefined {
   if (!isRecord(value) || !isSingleItemArray(value.results)) {
     return undefined;
   }
   const [result] = value.results;
   if (!isRecord(result) || !isRecord(result.actions)) return undefined;
-  const effect = result.actions.execute;
+  const effect = new Map(Object.entries(result.actions)).get(action);
   return effect === 'EFFECT_ALLOW' ? 'allow' : effect === 'EFFECT_DENY' ? 'deny' : undefined;
 }
 

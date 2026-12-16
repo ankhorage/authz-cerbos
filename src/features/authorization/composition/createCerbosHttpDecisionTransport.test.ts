@@ -4,8 +4,8 @@ import { createCerbosHttpDecisionTransport } from './createCerbosHttpDecisionTra
 
 const request = {
   principal: { id: 'user-1', roles: [], attr: {} },
-  resource: { kind: 'trusted_external_api_operation' as const, id: 'read', attr: {} },
-  actions: ['execute'] as const,
+  resource: { kind: 'trusted_external_api_operation', id: 'read', attr: {} },
+  actions: ['execute'] as readonly [string],
 };
 
 describe('createCerbosHttpDecisionTransport', () => {
@@ -47,5 +47,27 @@ describe('createCerbosHttpDecisionTransport', () => {
     expect(await unavailable(request)).toEqual({ results: [] });
     expect(await malformed(request)).toEqual({ results: [] });
     expect(await deny(request)).toEqual({ results: [{ action: 'execute', effect: 'deny' }] });
+  });
+});
+
+describe('createCerbosHttpDecisionTransport actions', () => {
+  it('reads the effect of an arbitrary requested action and ignores other actions', async () => {
+    const decideAsync = createCerbosHttpDecisionTransport({
+      cerbosUrl: 'http://cerbos:3592',
+      fetchAsync: () =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({
+              results: [{ actions: { grant: 'EFFECT_ALLOW', execute: 'EFFECT_DENY' } }],
+            }),
+          ),
+        ),
+    });
+    const base = { ...request, resource: { ...request.resource, kind: 'any_kind' } };
+
+    expect(await decideAsync({ ...base, actions: ['grant'] })).toEqual({
+      results: [{ action: 'grant', effect: 'allow' }],
+    });
+    expect(await decideAsync({ ...base, actions: ['revoke'] })).toEqual({ results: [] });
   });
 });

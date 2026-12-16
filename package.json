@@ -54,7 +54,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^26.13.0"
+    "@ankhorage/contracts": "^29.3.0"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.11",

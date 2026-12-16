@@ -1,8 +1,14 @@
+import type {
+  AuthorizationAttributes,
+  AuthorizationDecision,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
+
 /** Describe the verified principal a trusted host may map into a Cerbos request. */
 export interface CerbosVerifiedCaller {
   readonly id: string;
   readonly roles?: readonly string[];
-  readonly attributes?: Readonly<Record<string, unknown>>;
+  readonly attributes?: AuthorizationAttributes;
 }
 
 /** Describe the trusted server-side scope attached to one broker invocation. */
@@ -32,21 +38,22 @@ export interface TrustedExternalBrokerAuthorizationInput {
 export interface CerbosPrincipal {
   readonly id: string;
   readonly roles: readonly string[];
-  readonly attr: Readonly<Record<string, unknown>>;
+  readonly attr: AuthorizationAttributes;
 }
 
-/** Describe the deterministic resource used for one trusted external operation decision. */
+/** Describe the Cerbos resource a decision is evaluated against. */
 export interface CerbosResource {
-  readonly kind: 'trusted_external_api_operation';
+  readonly kind: string;
   readonly id: string;
-  readonly attr: Readonly<Record<string, string>>;
+  readonly attr: AuthorizationAttributes;
 }
 
 /** Describe the portable Cerbos decision request sent through the host-owned transport. */
 export interface CerbosDecisionRequest {
   readonly principal: CerbosPrincipal;
   readonly resource: CerbosResource;
-  readonly actions: readonly ['execute'];
+  /** Exactly one requested authorization action. */
+  readonly actions: readonly [string];
 }
 
 /** Describe one normalized Cerbos PDP decision result. */
@@ -88,4 +95,14 @@ export interface CreateTrustedExternalBrokerCerbosAuthorizerOptions {
 /** Describe the fail-closed authorization port directly assignable to the API broker. */
 export interface TrustedExternalBrokerCerbosAuthorizer {
   authorizeAsync(input: TrustedExternalBrokerAuthorizationInput): Promise<boolean>;
+}
+
+/** Configure the generic server-only Cerbos authorization decision operation. */
+export interface CreateCerbosAuthorizationDeciderOptions {
+  readonly decideAsync: CerbosDecisionTransport;
+}
+
+/** Describe the fail-closed generic authorization decision operation backed by Cerbos. */
+export interface CerbosAuthorizationDecider {
+  decideAsync(request: AuthorizationDecisionRequest): Promise<AuthorizationDecision>;
 }
