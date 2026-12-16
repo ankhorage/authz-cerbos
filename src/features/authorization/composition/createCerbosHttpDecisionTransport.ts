@@ -1,6 +1,9 @@
 import type {
+  CerbosAuthorizationDecisionRequest,
+  CerbosAuthorizationDecisionTransport,
   CerbosDecisionRequest,
   CerbosDecisionResponse,
+  CerbosDecisionResultResource,
   CerbosDecisionTransport,
   CreateCerbosHttpDecisionTransportOptions,
 } from '../../../types/cerbosAuthorization.js';
@@ -16,10 +19,10 @@ import type {
  */
 export function createCerbosHttpDecisionTransport(
   options: CreateCerbosHttpDecisionTransportOptions,
-): CerbosDecisionTransport {
+): CerbosDecisionTransport & CerbosAuthorizationDecisionTransport {
   const endpoint = createResourceCheckUrl(options.cerbosUrl);
   const fetchAsync: CerbosDecisionTransportFetch = options.fetchAsync ?? globalThis.fetch;
-  return async (request) => {
+  return async (request: CerbosDecisionRequest | CerbosAuthorizationDecisionRequest) => {
     if (endpoint === undefined) return { results: [] };
     try {
       const response = await fetchAsync(endpoint, createRequestInit(request));
@@ -43,7 +46,9 @@ function createResourceCheckUrl(cerbosUrl: string): string | undefined {
 }
 
 /** Serialize exactly one requested-action request using Cerbos's resource-check schema. */
-function createRequestInit(request: CerbosDecisionRequest): RequestInit {
+function createRequestInit(
+  request: CerbosDecisionRequest | CerbosAuthorizationDecisionRequest,
+): RequestInit {
   return {
     body: JSON.stringify({
       principal: request.principal,
@@ -56,19 +61,35 @@ function createRequestInit(request: CerbosDecisionRequest): RequestInit {
 
 /** Convert a Cerbos HTTP resource-check response into the package's narrow decision port. */
 function normalizeCerbosResponse(value: unknown, action: string): CerbosDecisionResponse {
-  const effect = readActionEffect(value, action);
-  return effect === undefined ? { results: [] } : { results: [{ action, effect }] };
+  const result = readSingleResult(value);
+  const effect = result === undefined ? undefined : readActionEffect(result, action);
+  if (result === undefined || effect === undefined) return { results: [] };
+  const resource = readResourceIdentity(result.resource);
+  return { results: [resource === undefined ? { action, effect } : { action, effect, resource }] };
 }
 
-/** Read only the requested action's effect from the first resource result. */
-function readActionEffect(value: unknown, action: string): 'allow' | 'deny' | undefined {
-  if (!isRecord(value) || !isSingleItemArray(value.results)) {
-    return undefined;
-  }
+/** Read the sole resource result of a Cerbos resource-check response. */
+function readSingleResult(value: unknown): Readonly<Record<string, unknown>> | undefined {
+  if (!isRecord(value) || !isSingleItemArray(value.results)) return undefined;
   const [result] = value.results;
-  if (!isRecord(result) || !isRecord(result.actions)) return undefined;
+  return isRecord(result) ? result : undefined;
+}
+
+/** Read only the requested action's effect from a resource result. */
+function readActionEffect(
+  result: Readonly<Record<string, unknown>>,
+  action: string,
+): 'allow' | 'deny' | undefined {
+  if (!isRecord(result.actions)) return undefined;
   const effect = new Map(Object.entries(result.actions)).get(action);
   return effect === 'EFFECT_ALLOW' ? 'allow' : effect === 'EFFECT_DENY' ? 'deny' : undefined;
+}
+
+/** Surface the evaluated resource kind and ID only when both are strings; the decider verifies them. */
+function readResourceIdentity(value: unknown): CerbosDecisionResultResource | undefined {
+  if (!isRecord(value)) return undefined;
+  const { kind, id } = value;
+  return typeof kind === 'string' && typeof id === 'string' ? { kind, id } : undefined;
 }
 
 /** Narrow an external JSON array to its sole untrusted item without allowing `any` to escape. */

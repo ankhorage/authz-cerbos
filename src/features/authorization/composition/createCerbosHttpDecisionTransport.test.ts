@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 
 import { createCerbosHttpDecisionTransport } from './createCerbosHttpDecisionTransport.js';
 
+const pdpResource = { kind: 'trusted_external_api_operation', id: 'read' };
+
 const request = {
   principal: { id: 'user-1', roles: [], attr: {} },
   resource: { kind: 'trusted_external_api_operation', id: 'read', attr: {} },
@@ -16,13 +18,17 @@ describe('createCerbosHttpDecisionTransport', () => {
       fetchAsync: (...args) => {
         calls.push(args);
         return Promise.resolve(
-          new Response(JSON.stringify({ results: [{ actions: { execute: 'EFFECT_ALLOW' } }] })),
+          new Response(
+            JSON.stringify({
+              results: [{ resource: pdpResource, actions: { execute: 'EFFECT_ALLOW' } }],
+            }),
+          ),
         );
       },
     });
 
     expect(await decideAsync(request)).toEqual({
-      results: [{ action: 'execute', effect: 'allow' }],
+      results: [{ action: 'execute', effect: 'allow', resource: pdpResource }],
     });
     expect(calls[0]?.[0]).toBe('http://cerbos:3592/api/check/resources');
   });

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
+import type {
+  CerbosDecisionRequest,
+  CerbosDecisionTransport,
+  CerbosVerifiedCaller,
+} from '../../../types/cerbosAuthorization.js';
 import { createTrustedExternalBrokerCerbosAuthorizer } from './createTrustedExternalBrokerCerbosAuthorizer.js';
 
 describe('createTrustedExternalBrokerCerbosAuthorizer', () => {
@@ -11,7 +16,9 @@ describe('createTrustedExternalBrokerCerbosAuthorizer', () => {
   });
 
   it('denies explicit, unavailable, and malformed PDP decisions', async () => {
-    const deny = createAuthorizer(() => ({ results: [{ action: 'execute', effect: 'deny' }] }));
+    const deny = createAuthorizer(() => ({
+      results: [{ action: 'execute', effect: 'deny', resource: brokerResource }],
+    }));
     const unavailable = createAuthorizer(() => Promise.reject(new Error('unavailable')));
     const malformed = createAuthorizer(() => ({ results: [{ action: 'read', effect: 'allow' }] }));
 
@@ -26,14 +33,14 @@ describe('createTrustedExternalBrokerCerbosAuthorizer', () => {
       resolveVerifiedCaller: () => undefined,
       decideAsync: (request) => {
         requests.push(request);
-        return { results: [{ action: 'execute', effect: 'allow' }] };
+        return allowExecute();
       },
     });
 
     expect(await authorizer.authorizeAsync(createInput())).toBe(false);
     expect(
       await createAuthorizer(() => ({
-        results: [{ action: 'execute', effect: 'allow' }],
+        results: [{ action: 'execute', effect: 'allow', resource: brokerResource }],
       })).authorizeAsync(
         createInput({
           context: {
@@ -47,6 +54,33 @@ describe('createTrustedExternalBrokerCerbosAuthorizer', () => {
   });
 });
 
+describe('createTrustedExternalBrokerCerbosAuthorizer resource identity and compatibility', () => {
+  it('denies an allow with a missing or mismatched returned resource identity', async () => {
+    const missing = createAuthorizer(() => ({ results: [{ action: 'execute', effect: 'allow' }] }));
+    const wrongId = createAuthorizer(() => allowExecute({ ...brokerResource, id: 'other' }));
+    const wrongKind = createAuthorizer(() => allowExecute({ ...brokerResource, kind: 'other' }));
+
+    expect(await missing.authorizeAsync(createInput())).toBe(false);
+    expect(await wrongId.authorizeAsync(createInput())).toBe(false);
+    expect(await wrongKind.authorizeAsync(createInput())).toBe(false);
+  });
+
+  it('accepts a host transport and caller typed with the established public contract', async () => {
+    const transport: CerbosDecisionTransport = (request: CerbosDecisionRequest) =>
+      allowExecute({ kind: request.resource.kind, id: request.resource.id });
+    const authorizer = createTrustedExternalBrokerCerbosAuthorizer({
+      resolveVerifiedCaller: (): CerbosVerifiedCaller => ({
+        id: 'user-1',
+        attributes: { handler: () => true },
+      }),
+      decideAsync: transport,
+    });
+
+    expect(await authorizer.authorizeAsync(createInput())).toBe(false);
+    expect(await createAuthorizer(transport).authorizeAsync(createInput())).toBe(true);
+  });
+});
+
 it('denies a throwing host caller resolver before contacting Cerbos', async () => {
   const requests: unknown[] = [];
   const authorizer = createTrustedExternalBrokerCerbosAuthorizer({
@@ -55,7 +89,7 @@ it('denies a throwing host caller resolver before contacting Cerbos', async () =
     },
     decideAsync: (request) => {
       requests.push(request);
-      return { results: [{ action: 'execute', effect: 'allow' }] };
+      return allowExecute();
     },
   });
 
@@ -74,7 +108,7 @@ function createAllowedAuthorizer() {
       }),
       decideAsync: (request) => {
         requests.push(request);
-        return { results: [{ action: 'execute', effect: 'allow' }] };
+        return allowExecute();
       },
     }),
     requests,
@@ -120,4 +154,10 @@ function createInput(
     request: { apiId: 'crm', endpointId: 'customers', operationId: 'fetch-customer' },
     ...overrides,
   };
+}
+
+const brokerResource = { kind: 'trusted_external_api_operation', id: 'fetch-customer' };
+
+function allowExecute(resource: { kind: string; id: string } = brokerResource) {
+  return { results: [{ action: 'execute', effect: 'allow' as const, resource }] };
 }

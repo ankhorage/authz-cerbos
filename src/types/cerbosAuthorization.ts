@@ -8,7 +8,7 @@ import type {
 export interface CerbosVerifiedCaller {
   readonly id: string;
   readonly roles?: readonly string[];
-  readonly attributes?: AuthorizationAttributes;
+  readonly attributes?: Readonly<Record<string, unknown>>;
 }
 
 /** Describe the trusted server-side scope attached to one broker invocation. */
@@ -38,28 +38,57 @@ export interface TrustedExternalBrokerAuthorizationInput {
 export interface CerbosPrincipal {
   readonly id: string;
   readonly roles: readonly string[];
-  readonly attr: AuthorizationAttributes;
+  readonly attr: Readonly<Record<string, unknown>>;
 }
 
-/** Describe the Cerbos resource a decision is evaluated against. */
+/** Describe the deterministic resource used for one trusted external operation decision. */
 export interface CerbosResource {
-  readonly kind: string;
+  readonly kind: 'trusted_external_api_operation';
   readonly id: string;
-  readonly attr: AuthorizationAttributes;
+  readonly attr: Readonly<Record<string, string>>;
 }
 
 /** Describe the portable Cerbos decision request sent through the host-owned transport. */
 export interface CerbosDecisionRequest {
   readonly principal: CerbosPrincipal;
   readonly resource: CerbosResource;
+  readonly actions: readonly ['execute'];
+}
+
+/** Describe the Cerbos resource of a generic authorization decision with opaque identity. */
+export interface CerbosAuthorizationResource {
+  readonly kind: string;
+  readonly id: string;
+  readonly attr: AuthorizationAttributes;
+}
+
+/** Describe the portable Cerbos request of a generic authorization decision. */
+export interface CerbosAuthorizationDecisionRequest {
+  readonly principal: {
+    readonly id: string;
+    readonly roles: readonly string[];
+    readonly attr: AuthorizationAttributes;
+  };
+  readonly resource: CerbosAuthorizationResource;
   /** Exactly one requested authorization action. */
   readonly actions: readonly [string];
+}
+
+/** Describe the resource identity a PDP reports for one decision result. */
+export interface CerbosDecisionResultResource {
+  readonly kind: string;
+  readonly id: string;
 }
 
 /** Describe one normalized Cerbos PDP decision result. */
 export interface CerbosDecisionResult {
   readonly action: string;
   readonly effect: 'allow' | 'deny';
+  /**
+   * Resource identity the PDP evaluated. An allow is only accepted when it matches the requested
+   * resource; a missing or mismatched identity denies.
+   */
+  readonly resource?: CerbosDecisionResultResource;
 }
 
 /** Describe the normalized response returned by a host-owned Cerbos PDP transport. */
@@ -73,6 +102,11 @@ export type ResolveVerifiedCerbosCaller = (caller: unknown) => CerbosVerifiedCal
 /** Invoke a host-configured Cerbos PDP without exposing its configuration to generated code. */
 export type CerbosDecisionTransport = (
   request: CerbosDecisionRequest,
+) => CerbosDecisionResponse | Promise<CerbosDecisionResponse>;
+
+/** Invoke a host-configured Cerbos PDP for a generic authorization decision. */
+export type CerbosAuthorizationDecisionTransport = (
+  request: CerbosAuthorizationDecisionRequest,
 ) => CerbosDecisionResponse | Promise<CerbosDecisionResponse>;
 
 /** Configure the server-only HTTP boundary used to reach a Cerbos PDP. */
@@ -99,7 +133,7 @@ export interface TrustedExternalBrokerCerbosAuthorizer {
 
 /** Configure the generic server-only Cerbos authorization decision operation. */
 export interface CreateCerbosAuthorizationDeciderOptions {
-  readonly decideAsync: CerbosDecisionTransport;
+  readonly decideAsync: CerbosAuthorizationDecisionTransport;
 }
 
 /** Describe the fail-closed generic authorization decision operation backed by Cerbos. */

@@ -7,7 +7,7 @@ import type {
 
 import type {
   CerbosAuthorizationDecider,
-  CerbosDecisionRequest,
+  CerbosAuthorizationDecisionRequest,
   CreateCerbosAuthorizationDeciderOptions,
 } from '../../../types/cerbosAuthorization.js';
 
@@ -49,14 +49,16 @@ async function decideAuthorizationAsync(
     const cerbosRequest = createCerbosDecisionRequest(request);
     if (cerbosRequest === undefined) return DENY;
     const response = await options.decideAsync(cerbosRequest);
-    return isAllowDecision(response, cerbosRequest.actions[0]) ? { effect: 'allow' } : DENY;
+    return isAllowDecision(response, cerbosRequest) ? { effect: 'allow' } : DENY;
   } catch {
     return DENY;
   }
 }
 
 /** Map a valid generic request to a Cerbos request, or `undefined` when it must be denied. */
-function createCerbosDecisionRequest(request: unknown): CerbosDecisionRequest | undefined {
+function createCerbosDecisionRequest(
+  request: unknown,
+): CerbosAuthorizationDecisionRequest | undefined {
   if (!isRecord(request)) return undefined;
   const { action, principal, resource, context } = request;
   if (!isNonEmptyString(action) || !isRecord(principal) || !isRecord(resource)) return undefined;
@@ -99,13 +101,26 @@ function isRoleList(value: unknown): value is readonly string[] {
   return Array.isArray(value) && value.every(isNonEmptyString);
 }
 
-/** Allow only one exact PDP result that answers the requested action with an allow effect. */
-function isAllowDecision(response: unknown, action: string): boolean {
+/**
+ * Allow only one exact PDP result that answers the requested action with an allow effect for the
+ * requested resource. A missing or mismatched resource kind or ID denies.
+ */
+function isAllowDecision(response: unknown, request: CerbosAuthorizationDecisionRequest): boolean {
   if (!isPlainSerializableRecord(response) || !Array.isArray(response.results)) return false;
   const results: readonly unknown[] = response.results;
   if (results.length !== 1) return false;
   const [result] = results;
-  return isPlainSerializableRecord(result) && result.action === action && result.effect === 'allow';
+  return (
+    isPlainSerializableRecord(result) &&
+    result.action === request.actions[0] &&
+    result.effect === 'allow' &&
+    isSameResource(result.resource, request.resource)
+  );
+}
+
+/** Require the PDP-reported resource identity to equal the requested resource exactly. */
+function isSameResource(reported: unknown, requested: { kind: string; id: string }): boolean {
+  return isRecord(reported) && reported.kind === requested.kind && reported.id === requested.id;
 }
 
 /** Narrow untrusted values to serializable records, rejecting arrays and non-serializable data. */

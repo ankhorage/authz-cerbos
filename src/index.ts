@@ -4,9 +4,13 @@ export { createCerbosHttpDecisionTransport } from './features/authorization/comp
 export { createTrustedExternalBrokerCerbosAuthorizer } from './features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.js';
 export type {
   CerbosAuthorizationDecider,
+  CerbosAuthorizationDecisionRequest,
+  CerbosAuthorizationDecisionTransport,
+  CerbosAuthorizationResource,
   CerbosDecisionRequest,
   CerbosDecisionResponse,
   CerbosDecisionResult,
+  CerbosDecisionResultResource,
   CerbosDecisionTransport,
   CerbosHttpFetch,
   CerbosPrincipal,

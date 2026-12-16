@@ -2,7 +2,7 @@ import type { AuthorizationDecisionRequest } from '@ankhorage/contracts/authoriz
 import { describe, expect, it } from 'bun:test';
 
 import type {
-  CerbosDecisionRequest,
+  CerbosAuthorizationDecisionRequest,
   CerbosDecisionResponse,
 } from '../../../types/cerbosAuthorization.js';
 import { createCerbosAuthorizationDecider } from './createCerbosAuthorizationDecider.js';
@@ -13,8 +13,8 @@ const request: AuthorizationDecisionRequest = {
   resource: { kind: 'document', id: 'doc-1', attributes: { visibility: 'private' } },
 };
 
-function createDecider(respond: (request: CerbosDecisionRequest) => unknown) {
-  const requests: CerbosDecisionRequest[] = [];
+function createDecider(respond: (request: CerbosAuthorizationDecisionRequest) => unknown) {
+  const requests: CerbosAuthorizationDecisionRequest[] = [];
   const decider = createCerbosAuthorizationDecider({
     decideAsync: (cerbosRequest) => {
       requests.push(cerbosRequest);
@@ -24,7 +24,9 @@ function createDecider(respond: (request: CerbosDecisionRequest) => unknown) {
   return { decider, requests };
 }
 
-const allow = (action: string) => ({ results: [{ action, effect: 'allow' }] });
+const allow = (action: string, resource = { kind: 'document', id: 'doc-1' }) => ({
+  results: [{ action, effect: 'allow', resource }],
+});
 
 describe('createCerbosAuthorizationDecider request mapping', () => {
   it('maps principal, roles, resource, attributes, and arbitrary action to Cerbos', async () => {
@@ -125,6 +127,7 @@ describe('createCerbosAuthorizationDecider decision validation', () => {
       { results: [{ action: 'revoke', effect: 'allow' }] },
       { results: [{ action: 'grant', effect: 'maybe' }] },
       { results: [allow('grant').results[0], allow('grant').results[0]] },
+      { results: [{ action: 'grant', effect: 'allow' }] },
       { results: 'allow' },
       { results: [null] },
       {},
@@ -151,5 +154,30 @@ describe('createCerbosAuthorizationDecider decision validation', () => {
 
     expect(await rejecting.decideAsync(request)).toEqual({ effect: 'deny' });
     expect(await throwing.decideAsync(request)).toEqual({ effect: 'deny' });
+  });
+});
+
+describe('createCerbosAuthorizationDecider resource identity validation', () => {
+  it('denies an allow whose resource identity is missing, malformed, or mismatched', async () => {
+    const responses: unknown[] = [
+      { results: [{ action: 'grant', effect: 'allow' }] },
+      { results: [{ action: 'grant', effect: 'allow', resource: null }] },
+      { results: [{ action: 'grant', effect: 'allow', resource: { kind: 'document' } }] },
+      { results: [{ action: 'grant', effect: 'allow', resource: { id: 'doc-1' } }] },
+      allow('grant', { kind: 'document', id: 'doc-2' }),
+      allow('grant', { kind: 'folder', id: 'doc-1' }),
+      allow('grant', { kind: 'Document', id: 'doc-1' }),
+    ];
+
+    for (const response of responses) {
+      const { decider } = createDecider(() => response);
+      expect(await decider.decideAsync(request)).toEqual({ effect: 'deny' });
+    }
+  });
+
+  it('allows only when the returned resource kind and ID equal the requested resource', async () => {
+    const { decider } = createDecider(() => allow('grant'));
+
+    expect(await decider.decideAsync(request)).toEqual({ effect: 'allow' });
   });
 });

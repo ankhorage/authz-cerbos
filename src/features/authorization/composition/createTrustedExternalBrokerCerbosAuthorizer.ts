@@ -1,7 +1,15 @@
-import type { AuthorizationDecisionRequest } from '@ankhorage/contracts/authorization';
+import { isSerializableValue } from '@ankhorage/contracts';
+import type {
+  AuthorizationAttributes,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
 
 import type {
   CerbosAuthorizationDecider,
+  CerbosAuthorizationDecisionRequest,
+  CerbosAuthorizationDecisionTransport,
+  CerbosDecisionRequest,
+  CerbosDecisionTransport,
   CerbosVerifiedCaller,
   CreateTrustedExternalBrokerCerbosAuthorizerOptions,
   TrustedExternalBrokerAuthorizationInput,
@@ -12,6 +20,7 @@ import type {
 import { createCerbosAuthorizationDecider } from './createCerbosAuthorizationDecider.js';
 
 const BROKER_ACTION = 'execute';
+const BROKER_RESOURCE_KIND = 'trusted_external_api_operation';
 
 /***
  * Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.
@@ -27,7 +36,9 @@ const BROKER_ACTION = 'execute';
 export function createTrustedExternalBrokerCerbosAuthorizer(
   options: CreateTrustedExternalBrokerCerbosAuthorizerOptions,
 ): TrustedExternalBrokerCerbosAuthorizer {
-  const decider = createCerbosAuthorizationDecider({ decideAsync: options.decideAsync });
+  const decider = createCerbosAuthorizationDecider({
+    decideAsync: createBrokerTransport(options.decideAsync),
+  });
   return {
     authorizeAsync: (input) =>
       authorizeTrustedExternalBrokerOperationAsync(options, decider, input),
@@ -49,7 +60,9 @@ async function authorizeTrustedExternalBrokerOperationAsync(
     ) {
       return false;
     }
-    const decision = await decider.decideAsync(createAuthorizationRequest(caller, input));
+    const request = createAuthorizationRequest(caller, input);
+    if (request === undefined) return false;
+    const decision = await decider.decideAsync(request);
     return decision.effect === 'allow';
   } catch {
     return false;
@@ -60,12 +73,14 @@ async function authorizeTrustedExternalBrokerOperationAsync(
 function createAuthorizationRequest(
   caller: CerbosVerifiedCaller,
   input: TrustedExternalBrokerAuthorizationInput,
-): AuthorizationDecisionRequest {
+): AuthorizationDecisionRequest | undefined {
+  const attributes = caller.attributes ?? {};
+  if (!isSerializableAttributes(attributes)) return undefined;
   return {
     action: BROKER_ACTION,
-    principal: { id: caller.id, roles: caller.roles, attributes: caller.attributes },
+    principal: { id: caller.id, roles: caller.roles, attributes },
     resource: {
-      kind: 'trusted_external_api_operation',
+      kind: BROKER_RESOURCE_KIND,
       id: input.request.operationId,
       attributes: {
         appId: input.context.scope.appId,
@@ -77,6 +92,45 @@ function createAuthorizationRequest(
       },
     },
   };
+}
+
+/**
+ * Adapt the host's broker-typed transport to the generic decision transport. The broker only ever
+ * produces the fixed broker resource and action with string attributes, so any other shape throws
+ * and therefore denies.
+ */
+function createBrokerTransport(
+  decideAsync: CerbosDecisionTransport,
+): CerbosAuthorizationDecisionTransport {
+  return (request) => {
+    const brokerRequest = toBrokerDecisionRequest(request);
+    if (brokerRequest === undefined) throw new Error('Unsupported broker decision request.');
+    return decideAsync(brokerRequest);
+  };
+}
+
+/** Narrow a generic Cerbos request to the fixed trusted broker request, or `undefined`. */
+function toBrokerDecisionRequest(
+  request: CerbosAuthorizationDecisionRequest,
+): CerbosDecisionRequest | undefined {
+  const { principal, resource, actions } = request;
+  const attr = Object.fromEntries(
+    Object.entries(resource.attr).filter(
+      (entry): entry is [string, string] => typeof entry[1] === 'string',
+    ),
+  );
+  if (resource.kind !== BROKER_RESOURCE_KIND || actions[0] !== BROKER_ACTION) return undefined;
+  if (Object.keys(attr).length !== Object.keys(resource.attr).length) return undefined;
+  return {
+    principal,
+    resource: { kind: BROKER_RESOURCE_KIND, id: resource.id, attr },
+    actions: [BROKER_ACTION],
+  };
+}
+
+/** Accept caller attributes only when they are a serializable record the decider can forward. */
+function isSerializableAttributes(value: unknown): value is AuthorizationAttributes {
+  return isSerializableValue(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 /** Require every server-owned scope field before querying the PDP. */
