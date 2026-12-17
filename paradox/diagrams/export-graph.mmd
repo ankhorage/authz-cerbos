@@ -1,10 +1,21 @@
 graph LR
+  module_src_features_authorization_composition_createCerbosAuthorizationDecider_test_ts["src/features/authorization/composition/createCerbosAuthorizationDecider.test.ts"]
+  module_src_features_authorization_composition_createCerbosAuthorizationDecider_ts["src/features/authorization/composition/createCerbosAuthorizationDecider.ts"]
   module_src_features_authorization_composition_createCerbosHttpDecisionTransport_test_ts["src/features/authorization/composition/createCerbosHttpDecisionTransport.test.ts"]
   module_src_features_authorization_composition_createCerbosHttpDecisionTransport_ts["src/features/authorization/composition/createCerbosHttpDecisionTransport.ts"]
   module_src_features_authorization_composition_createTrustedExternalBrokerCerbosAuthorizer_test_ts["src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.test.ts"]
   module_src_features_authorization_composition_createTrustedExternalBrokerCerbosAuthorizer_ts["src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_cerbosAuthorization_ts["src/types/cerbosAuthorization.ts"]
+  export_CerbosAuthorizationDecider["CerbosAuthorizationDecider"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosAuthorizationDecider
+  export_CerbosAuthorizationDecisionRequest["CerbosAuthorizationDecisionRequest"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosAuthorizationDecisionRequest
+  export_CerbosAuthorizationDecisionRequest -.-> export_CerbosAuthorizationResource
+  export_CerbosAuthorizationDecisionTransport["CerbosAuthorizationDecisionTransport"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosAuthorizationDecisionTransport
+  export_CerbosAuthorizationResource["CerbosAuthorizationResource"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosAuthorizationResource
   export_CerbosDecisionRequest["CerbosDecisionRequest"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionRequest
   export_CerbosDecisionRequest -.-> export_CerbosPrincipal
@@ -14,6 +25,9 @@ graph LR
   export_CerbosDecisionResponse -.-> export_CerbosDecisionResult
   export_CerbosDecisionResult["CerbosDecisionResult"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionResult
+  export_CerbosDecisionResult -.-> export_CerbosDecisionResultResource
+  export_CerbosDecisionResultResource["CerbosDecisionResultResource"]
+  module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionResultResource
   export_CerbosDecisionTransport["CerbosDecisionTransport"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosDecisionTransport
   export_CerbosHttpFetch["CerbosHttpFetch"]
@@ -24,8 +38,16 @@ graph LR
   module_src_types_cerbosAuthorization_ts --> export_CerbosResource
   export_CerbosVerifiedCaller["CerbosVerifiedCaller"]
   module_src_types_cerbosAuthorization_ts --> export_CerbosVerifiedCaller
+  export_createCerbosAuthorizationDecider["createCerbosAuthorizationDecider"]
+  module_src_features_authorization_composition_createCerbosAuthorizationDecider_ts --> export_createCerbosAuthorizationDecider
+  export_createCerbosAuthorizationDecider -.-> export_CerbosAuthorizationDecider
+  export_createCerbosAuthorizationDecider -.-> export_CreateCerbosAuthorizationDeciderOptions
+  export_CreateCerbosAuthorizationDeciderOptions["CreateCerbosAuthorizationDeciderOptions"]
+  module_src_types_cerbosAuthorization_ts --> export_CreateCerbosAuthorizationDeciderOptions
+  export_CreateCerbosAuthorizationDeciderOptions -.-> export_CerbosAuthorizationDecisionTransport
   export_createCerbosHttpDecisionTransport["createCerbosHttpDecisionTransport"]
   module_src_features_authorization_composition_createCerbosHttpDecisionTransport_ts --> export_createCerbosHttpDecisionTransport
+  export_createCerbosHttpDecisionTransport -.-> export_CerbosAuthorizationDecisionTransport
   export_createCerbosHttpDecisionTransport -.-> export_CerbosDecisionTransport
   export_createCerbosHttpDecisionTransport -.-> export_CreateCerbosHttpDecisionTransportOptions
   export_CreateCerbosHttpDecisionTransportOptions["CreateCerbosHttpDecisionTransportOptions"]

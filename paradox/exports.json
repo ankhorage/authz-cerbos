@@ -1,5 +1,139 @@
 [
   {
+    "name": "CerbosAuthorizationDecider",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 140,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "decideAsync",
+        "kind": "method",
+        "type": "(request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "CerbosAuthorizationDecisionRequest",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CerbosAuthorizationResource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actions",
+        "kind": "property",
+        "type": "readonly [string]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "principal",
+        "kind": "property",
+        "type": "{ readonly id: string; readonly roles: readonly string[]; readonly attr: AuthorizationAttributes; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resource",
+        "kind": "property",
+        "type": "CerbosAuthorizationResource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "CerbosAuthorizationDecisionTransport",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 108,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CerbosAuthorizationResource",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 59,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attr",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "CerbosDecisionRequest",
     "description": null,
     "isReadme": false,
@@ -8,7 +142,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 46,
+      "line": 52,
       "column": 1
     },
     "exportPaths": [
@@ -53,7 +187,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 59,
+      "line": 95,
       "column": 1
     },
     "exportPaths": [
@@ -83,13 +217,15 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 53,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "CerbosDecisionResultResource"
+    ],
     "signatures": [],
     "members": [
       {
@@ -105,6 +241,48 @@
         "type": "\"allow\" | \"deny\"",
         "required": true,
         "description": null
+      },
+      {
+        "name": "resource",
+        "kind": "property",
+        "type": "CerbosDecisionResultResource | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "CerbosDecisionResultResource",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 78,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -118,7 +296,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 67,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -138,7 +316,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 80,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -158,7 +336,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 32,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -200,7 +378,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 39,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -242,7 +420,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 2,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -276,6 +454,73 @@
     "structuredRows": []
   },
   {
+    "name": "createCerbosAuthorizationDecider",
+    "description": "Create the canonical server-only, fail-closed generic authorization decision operation.\n\nThe host supplies an already verified request and the Cerbos PDP transport. The verified\nprincipal, its roles and attributes map to the Cerbos `principal`; the resource kind, identity\nand attributes map to the Cerbos `resource`; and the requested action becomes the single Cerbos\naction. Resource kinds and actions are opaque strings, so no application, tenant or CRUD\nvocabulary is assumed. When a request carries `context`, it is never dropped: it is exposed to\npolicies as the `context` resource attribute (`request.resource.attr.context`). A request whose\nresource attributes already use that key is ambiguous and denies.\n\nInvalid requests, provider failures, and missing, malformed, or mismatched PDP decisions always\ndeny without exposing policy diagnostics.\n\n@security The request must come from trusted server code, never directly from a client.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "function",
+    "modulePath": "src/features/authorization/composition/createCerbosAuthorizationDecider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/authorization/composition/createCerbosAuthorizationDecider.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CerbosAuthorizationDecider",
+      "CreateCerbosAuthorizationDeciderOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options: CreateCerbosAuthorizationDeciderOptions) => CerbosAuthorizationDecider",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "CreateCerbosAuthorizationDeciderOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "CerbosAuthorizationDecider",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateCerbosAuthorizationDeciderOptions",
+    "description": null,
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/cerbosAuthorization.ts",
+    "sourceLocation": {
+      "filePath": "src/types/cerbosAuthorization.ts",
+      "line": 135,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CerbosAuthorizationDecisionTransport"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "decideAsync",
+        "kind": "property",
+        "type": "CerbosAuthorizationDecisionTransport",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "createCerbosHttpDecisionTransport",
     "description": "Create a server-only Cerbos resource-check transport from a trusted `CERBOS_URL` output.\n\nInvalid configuration, transport failures, unexpected HTTP responses, and malformed PDP output\nreturn an empty decision set so the consuming authorizer denies the request. Generated clients\nnever receive the Cerbos URL or any PDP response.\n\n@security The URL is accepted only at host composition; this adapter normalizes failures to deny-safe output.",
     "isReadme": false,
@@ -284,19 +529,20 @@
     "modulePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
     "sourceLocation": {
       "filePath": "src/features/authorization/composition/createCerbosHttpDecisionTransport.ts",
-      "line": 17,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "CerbosAuthorizationDecisionTransport",
       "CerbosDecisionTransport",
       "CreateCerbosHttpDecisionTransportOptions"
     ],
     "signatures": [
       {
-        "label": "(options: CreateCerbosHttpDecisionTransportOptions) => CerbosDecisionTransport",
+        "label": "(options: CreateCerbosHttpDecisionTransportOptions) => CerbosDecisionTransport & CerbosAuthorizationDecisionTransport",
         "parameters": [
           {
             "name": "options",
@@ -305,7 +551,7 @@
             "description": null
           }
         ],
-        "returnType": "CerbosDecisionTransport",
+        "returnType": "CerbosDecisionTransport & CerbosAuthorizationDecisionTransport",
         "returnDescription": null
       }
     ],
@@ -321,7 +567,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 72,
+      "line": 113,
       "column": 1
     },
     "exportPaths": [
@@ -351,14 +597,14 @@
   },
   {
     "name": "createTrustedExternalBrokerCerbosAuthorizer",
-    "description": "Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.\n\nThe host verifies the caller and chooses the PDP transport. Each decision maps the verified\nprincipal to Cerbos `principal`, maps `operationId` to the resource ID, carries app, project,\nenvironment, API, endpoint, and operation identities in resource attributes, and requests the\nfixed `execute` action. Missing scope, caller, transport failure, and malformed PDP responses\nalways deny without exposing policy diagnostics.\n\n@security This factory never receives client-selected targets, credentials, or PDP configuration.",
+    "description": "Create the server-only, fail-closed Cerbos authorization port for trusted API broker operations.\n\nThe host verifies the caller and chooses the PDP transport. Each decision maps the verified\nprincipal to the generic Cerbos authorization decision, maps `operationId` to the resource ID,\ncarries app, project, environment, API, endpoint, and operation identities in resource\nattributes, and requests the fixed `execute` action. Missing scope, caller, transport failure, and malformed PDP responses\nalways deny without exposing policy diagnostics.\n\n@security This factory never receives client-selected targets, credentials, or PDP configuration.",
     "isReadme": false,
     "examples": [],
     "kind": "function",
     "modulePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
     "sourceLocation": {
       "filePath": "src/features/authorization/composition/createTrustedExternalBrokerCerbosAuthorizer.ts",
-      "line": 27,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -395,7 +641,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 83,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -433,7 +679,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 64,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -453,7 +699,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 23,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -491,7 +737,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 89,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -521,7 +767,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 16,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -563,7 +809,7 @@
     "modulePath": "src/types/cerbosAuthorization.ts",
     "sourceLocation": {
       "filePath": "src/types/cerbosAuthorization.ts",
-      "line": 9,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
